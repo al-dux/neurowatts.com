@@ -62,6 +62,17 @@ h1{font-size:clamp(3.2rem,1rem + 8.4vw,9.4rem);max-width:8ch}
 .last{min-height:122svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:26px}
 .last h2{font-size:clamp(3.2rem,1rem + 8.4vw,9.4rem);max-width:8ch}
 .last>p{margin-top:1.4em;max-width:36ch}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;width:100%;max-width:38rem;margin-top:2.4em}
+.ask label{display:block;font-size:.95rem;color:#B9C6D2}
+.ask input:not([type]),.ask input[type=email],.ask textarea{display:block;width:100%;margin-top:4px;padding:10px 0;font:300 1.1rem/1.45 Lexend,sans-serif;color:#fff;background:none;border:0;border-bottom:1px solid #ffffff80;border-radius:0}
+.ask textarea{min-height:5.2em;resize:vertical}
+.ask input:focus,.ask textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 1px 0 var(--orange)}
+.ask .wide{grid-column:1/-1}.ask .trap{display:none}
+.ask button{justify-self:start;font:400 1.05rem Lexend,sans-serif;color:var(--navy);background:var(--orange);border:0;border-radius:99px;min-height:50px;padding:0 30px;cursor:pointer}
+.ask button:hover{background:#FFB65C}.ask button:disabled{opacity:.6;cursor:default}
+.ask small{font-size:.88rem;color:#B9C6D2;align-self:center}
+.say{margin-top:1.2em;max-width:36rem}.say:empty{display:none}
+@media(max-width:760px){.ask{grid-template-columns:1fr}.last{min-height:calc(122svh + 535px)}}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:2.2em}
 .mail a{font-size:clamp(1.35rem,1rem + 1.6vw,2.3rem);letter-spacing:-.03em;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:var(--orange)}
 .mail button{font:300 1rem Lexend,sans-serif;color:#fff;background:none;border:1px solid #ffffff80;border-radius:99px;min-height:44px;padding:0 20px;cursor:pointer}
@@ -95,6 +106,15 @@ h1{font-size:clamp(3.2rem,1rem + 8.4vw,9.4rem);max-width:8ch}
   <div class="last" id="contact" data-k="lit">
   <h2>Let’s turn it on</h2>
   <p>Tell us what you want to connect, build or fix. A few lines are enough to start.</p>
+  <form class="ask" id="ask" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="5f1c8d72-176b-4f3b-9535-94814d4bf817"><input type="hidden" name="subject" value="New message from neurowatts.com"><input type="hidden" name="from_name" value="Neurowatts website"><input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>Your email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+    <label class="wide">Your organization (optional)<input name="organization" autocomplete="organization" maxlength="150"></label>
+    <label class="wide">Your message<textarea name="message" rows="3" required maxlength="4000"></textarea></label>
+    <button type="submit">Send message</button><small>Please don’t include patient information.</small>
+  </form>
+  <p class="say" id="say" role="status"></p>
   <div class="mail"><a id="mail" href="mailto:contact@neurowatts.com">contact@neurowatts.com</a><button type="button" id="copy">Copy address</button></div>
   <div class="foot"><span>Neurowatts LLC, New York</span><span>Epic and HistoTrac are trademarks of their owners. Neurowatts is not affiliated with them.</span><span id="yr">© 2026</span></div>
   </div>
@@ -198,6 +218,10 @@ if(still)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:tru
 document.fonts.ready.then(()=>requestAnimationFrame(frame));
 
 $('yr').textContent='© '+new Date().getFullYear();
+$('ask').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,b=f.querySelector('button'),s=$('say');b.disabled=true;b.textContent='Sending';s.textContent='';
+  try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}),d=await r.json();if(!r.ok||!d.success)throw 0;f.hidden=true;f.style.display='none';s.textContent='Your message was sent. We will answer you by email.'}
+  catch{s.textContent='Your message was not sent. Try again, or write to us at the address below.'}
+  b.disabled=false;b.textContent='Send message'});
 $('copy').addEventListener('click',async()=>{const b=$('copy');
   try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='Address copied'}
   catch{const r=document.createRange();r.selectNodeContents($('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Address selected'}
