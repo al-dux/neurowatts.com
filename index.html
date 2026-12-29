@@ -130,7 +130,7 @@ function tangle(){const p=[];for(let i=0;i<=560;i++){const t=i/560,r=.92*Math.po
   const e=p[p.length-1];p.push([.4,.02,0],[2.3,.02,0],[1.98,.32,0],[2.3,.02,0],[1.98,-.28,0]);return p}
 function cord(){const p=[];for(let i=0;i<=200;i++){p.push([0,2.6-5.2*i/200,0])}return p}
 const S={bulb:even(bulb()),link:even(link()),team:even(team()),tangle:even(tangle()),cord:even(cord())};S.lit=S.bulb;
-const marks={link:[['Hospital',-1.75,-.98],['Neurowatts',0,-.98],['Laboratory',1.49,-.98]],team:[['Your team',-1.55,-1.1],['Your developer',1.84,-1.1]]};
+const marks={link:[['Hospital',-1.75,-.98],['Neurowatts middleware',0,-.98],['Laboratory',1.49,-.98]],team:[['Your team',-1.55,-1.1],['Your developer',1.84,-1.1]]};
 
 /* the stretch of wire between hospital and laboratory */
 let u0=0,u1=1;{const L=S.link;for(let j=0;j<N;j++)if(L[j*3]<-.8)u0=j/N;for(let j=Math.floor(u0*N);j<N;j++)if(L[j*3]>.95){u1=j/N;break}}
@@ -180,12 +180,12 @@ function frame(now){
       c.globalAlpha=.75*s;c.strokeStyle=k.h;c.lineWidth=w*.28;c.save();c.translate(-w*.17,-w*.2);c.stroke(p);c.restore();c.globalAlpha=1}
     /* light running through the wire */
     const bead=(u,col,label)=>{const j=clamp(Math.round(u*(N-1)),0,drawn-1),g=c.createRadialGradient(X[j],Y[j],0,X[j],Y[j],bw*4.5);g.addColorStop(0,col);g.addColorStop(.28,col);g.addColorStop(.3,col+'55');g.addColorStop(1,col+'00');c.fillStyle=g;c.beginPath();c.arc(X[j],Y[j],bw*4.5,0,TAU);c.fill();
-      if(label){c.fillStyle=k.t;c.font=`400 ${W<=760?13:17}px Lexend,sans-serif`;c.textAlign='center';c.fillText(label,X[j],Y[j]+(label==='result'?bw*4.2+14:-bw*4.2))}};
+      if(label){c.fillStyle=k.t;c.font=`400 ${W<=760?13:17}px Lexend,sans-serif`;c.textAlign='center';c.fillText(label,X[j],Y[j]+(label==='result'?bw*4.2+(W<=760?38:14):-bw*4.2))}};
     const lw=(A==='link'?1-e:0)+(B==='link'?e:0),bc=n===1?'#FFB65C':n===2?'#F8741E':n===3?'#FFFFFF':'#FFF1DC';
     if(now-born>2300||still){
       if(lw>.85){const v=still?.1:(tm*.13)%1,far=Math.abs(v-(1-(v+.5)%1))>.3;bead(mix(u0,u1,v),'#FFB65C',far&&'order');bead(mix(u1,u0,(v+.5)%1),'#FFFFFF',far&&'result')}
       else for(let b=0;b<3;b++)bead(still?.2+b*.3:(tm*.045+b/3)%1,bc)}
-    for(const key of[A,B])if(marks[key]){const al=key===B?clamp((t-.8)*5):clamp(1-t*5);if(al>0&&(key!==A||A!==B)){c.globalAlpha=al;c.fillStyle=k.t;c.textAlign='center';c.font=`300 ${W<=760?13:19}px Lexend,sans-serif`;for(const[s,lx,ly]of marks[key])c.fillText(s,x0+lx*sc*cy,y0-ly*sc);c.globalAlpha=1}}
+    for(const key of[A,B])if(marks[key]){const al=key===B?clamp((t-.8)*5):clamp(1-t*5);if(al>0&&(key!==A||A!==B)){c.globalAlpha=al;c.fillStyle=k.t;c.textAlign='center';c.font=`300 ${W<=760?13:19}px Lexend,sans-serif`;for(const[s,lx,ly]of marks[key])(W<=760&&s.startsWith('Neurowatts')?s.split(' '):[s]).forEach((w,i)=>c.fillText(w,x0+lx*sc*cy,y0-ly*sc+i*16));c.globalAlpha=1}}
     c.restore()});
   if(!still)requestAnimationFrame(frame)}
 size();addEventListener('resize',()=>{size();if(still)frame(performance.now())});
