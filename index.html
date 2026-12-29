@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neurowatts</title>
+<meta name="description" content="Neurowatts connects hospital and laboratory systems, brings developers into your team, and puts AI engineers to work inside your company.">
+<link rel="canonical" href="https://neurowatts.com/">
+<meta property="og:title" content="Neurowatts">
+<meta property="og:description" content="Bright ideas need good wiring.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neurowatts.com/">
+<meta property="og:image" content="https://neurowatts.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* One wire, taken from the logo, runs behind the whole page and bends into each subject.
+   Each chapter has its own ground; the wire changes colour exactly at the curved edge between them. */
+@font-face{font-family:Lexend;src:url(fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--navy:#071A2B;--blue:#2447F5;--peach:#FFE3C8;--orange:#F89938;--gut:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:#fff;font:300 clamp(1.05rem,.98rem + .3vw,1.25rem)/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:inherit}
+h1,h2{font-weight:200;letter-spacing:-.055em;line-height:.98;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px;border-radius:4px}
+#wire{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ch{position:relative;padding-inline:var(--gut)}
+.ch>*{position:relative;z-index:2}
+.ch+.ch{margin-top:-9vw;border-radius:50% 50% 0 0/9vw 9vw 0 0;padding-top:0}
+.open{min-height:124svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.open h2{font-size:clamp(2.9rem,1.1rem + 7.6vw,8.6rem);max-width:12ch}
+.open p{margin-top:1.4em;max-width:40ch;font-size:1.12em}
+.hl7{background:var(--blue)}.dev{background:var(--peach);color:var(--navy)}.ai{background:var(--orange);color:var(--navy)}.end{background:var(--navy)}
+@media(max-width:760px){.open{min-height:98svh;padding-bottom:5vh}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px var(--gut)}
+.logo svg{display:block;height:clamp(52px,5.4vw,76px);width:auto}.logo .w{fill:#fff}.logo .b{fill:var(--orange)}
+header nav{display:flex;gap:clamp(18px,2.6vw,44px);font-size:1rem}
+header nav a{text-decoration:none;padding-block:10px;background:linear-gradient(currentColor,currentColor) 0 80%/0 1px no-repeat;transition:background-size .4s}
+header nav a:hover{background-size:100% 1px}
+@media(max-width:760px){header nav a:not(:last-child){display:none}}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(9vw + 7vh)}
+h1{font-size:clamp(3.2rem,1rem + 8.4vw,9.4rem);max-width:8ch}
+.hero p{margin-top:1.5em;max-width:39ch}
+@media(max-width:760px){.hero p{margin-top:1.1em}}
+
+.cord{list-style:none;padding-block:14vh 34vh;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(120px,20vw,340px)}
+.cord li{padding-block:7vh;max-width:30rem}
+.cord li:nth-child(odd){grid-column:1;justify-self:end}
+.cord li:nth-child(even){grid-column:2;margin-top:16vh;margin-bottom:-16vh}
+.cord h3{font-weight:300;font-size:clamp(1.6rem,1.1rem + 1.7vw,2.7rem);letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
+.cord p{margin-top:.9em}
+.cord .big{max-width:34rem}
+.cord .big b{display:block;font-weight:100;font-size:clamp(9rem,25vw,25rem);line-height:.8;letter-spacing:-.09em;margin:0 0 .12em -.05em}
+@media(max-width:760px){.cord{grid-template-columns:1fr;padding-left:58px;padding-bottom:20vh}.cord li,.cord li:nth-child(n){grid-column:1;margin:0;justify-self:start;padding-block:5vh}}
+
+.end{min-height:122svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:26px}
+.end h2{font-size:clamp(3.2rem,1rem + 8.4vw,9.4rem);max-width:8ch}
+.end>p{margin-top:1.4em;max-width:36ch}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:2.2em}
+.mail a{font-size:clamp(1.35rem,1rem + 1.6vw,2.3rem);letter-spacing:-.03em;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:var(--orange)}
+.mail button{font:300 1rem Lexend,sans-serif;color:#fff;background:none;border:1px solid #ffffff80;border-radius:99px;min-height:44px;padding:0 20px;cursor:pointer}
+.mail button:hover{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.foot{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;margin-top:9vh;font-size:.88rem;color:#B9C6D2}
+</style>
+</head>
+<body>
+<canvas id="wire" aria-hidden="true"></canvas>
+<header id="top"><a class="logo" href="#top" aria-label="Neurowatts home"><svg viewBox="0 0 633.25 252.06" aria-hidden="true"><path class="b" d="M36.99,231.83c-7.99-1.98-19.68-5.67-26.84-10.03-7.6-4.63-2.51-4.37,2.98-2.87,1.07,.29,2.2,.66,3.37,1.1-.17,1.13-.3,2.23-.4,3.32,2.45,1.03,4.48,1.86,6.1,2.48,.02-1.04,.1-2.11,.21-3.2,5.18,2.59,10,5.67,14.59,9.2m10.83-15.99c-10.35-2.18-28.22-7.56-37.06-14.07-7.06-5.19,.27-5.3,4.94-4.26,2.07,.46,4.34,1.19,6.74,2.15-.75,1.86-1.44,3.69-2.08,5.5,2.23,.97,4.12,1.77,5.68,2.39,.61-1.77,1.29-3.56,2.02-5.38,7.74,3.82,15.53,8.88,22.45,14.22-.89-.17-1.8-.35-2.7-.54h0Zm12.18-43.87c-2.12-7,6.4-1.37,8.48,.09-3.08,4.3-6.79,5.5-8.48-.09Zm11.65-5.15c-2.7-1.78-5.67-3.01-8.42-3.53-21.63-4.09-3.09,35.97,13.35,7.32l18.14-31.41c-2.3,0-4.6-.14-6.88-.42l-16.19,28.04Zm-6.88-38.09c-8.4,11.65-18.5,26.27-27.32,41.28,1.85,.89,3.67,1.83,5.47,2.82,8.64-14.66,18.55-28.99,26.81-40.46-1.74-1.09-3.4-2.31-4.97-3.64h.01Zm-35.6,26.7c19.82-31.45-13.34-68.7,11.28-110.2C62.77,7.65,111.22-4.93,148.41,16.54c37.18,21.47,50.52,69.72,29.11,107.86-20.79,37.03-59.86,33.11-81.94,54.35l4.26,4.43c20.47-19.69,61.42-16.75,83.07-55.84,22.95-41.43,8.73-92.76-31.42-116.12C131.5-.4,107.71-2.64,87,2.86c-20.99,5.57-39.87,19.07-51.81,39.2-25.95,43.16,6.69,81.67-11.25,110.13l5.21,3.26h.03Zm-5.41,59.71c10.92,4.27,23.51,7.58,35.25,8.48,1.74,1.71,6.53,6.54,5.43,8.93-1.24,2.68-7.72,2.84-15.95,1.59-2.33-2.67-5.3-5.36-8.64-7.89-7.03-5.34-33.77-22.64-39.41-9.76-2.99,6.82,9.61,12.55,15.77,15.09,1.16,8.82,6.02,15.5,16.06,18.81,7.09,2.33,24.95,4.06,20.98-8.52-1.87-.12-4.07-.34-6.6-.66,5.08,7.79-9.27,4.38-12.45,3.34-5.8-1.91-9.26-5.5-10.88-10.31,9.89,3.35,22.83,6.43,33.07,6.24,12.96-.23,18.41-5.58,10.07-16.7,16.84-.73,21.15-9.31,9.26-23.55,6.27-.09,16.98-.25,16.47-8.35-.39-6.05-7.4-13.88-14.2-20.03-1.35,2.34-2.46,4.11-3.32,5.31,5.46,5.02,8.97,9.32,10.56,12.56,3.09,6.31-11.32,4.54-15.35,4.3-3.06-2.93-6.52-5.85-10.21-8.63-8.65-6.54-21.05-14.26-31.55-17.7-6.85-2.24-20.96-3.32-19.36,7.84,.97,6.76,10.55,11.84,17.78,14.85-.35,.74-.69,1.47-1.03,2.21,1.9,.78,3.77,1.62,5.61,2.52,.39-.84,.78-1.69,1.19-2.54,10.14,3.53,21.91,6.08,32.4,7.13-1.92-1.8-4.74-4.24-8.46-7.33-4.74-.83-9.57-1.92-14.2-3.2-6.4-1.78-13.79-4.33-19.48-7.47-4.48-2.47-7.4-4.92-7.71-7.04-.68-4.72,9.59-1.7,11.33-1.13,2.35,.77,4.87,1.8,7.5,3.04-1.27,2.27-2.49,4.55-3.67,6.82,1.92,.77,3.86,1.48,5.82,2.14,1.07-2.04,2.18-4.1,3.33-6.15,10.32,5.76,19.8,12.73,28.26,20.57,4.74,4.39,10.68,11.28,8.9,14.5-1.71,3.09-7.53,3.95-15.11,3.39-9.53-9.48-29.44-23.09-44.15-26.35-7.32-1.62-12.96-.46-15.13,4.98-3.4,8.54,14.82,15.94,21.83,18.68h-.01Zm45.77-92.92c-4.79-4.11-8.76-9.57-11.85-16.3-11.9-25.9,18.14-30.7,25.22-18.69,6.19,10.5-6.58,25.88-13.37,34.99Zm29.8,8.98l3.95-6.86c5.37-10.11,10.52-14.26,14.46-14.85,9.01-1.37,10.88,19.69-18.4,21.72h0Zm-24.82-5.38l9.94-13.57c7.52-12.37,7.48-21.8,3.73-28.16-10.96-18.56-51.26-8.63-36.1,24.37,9.33,20.31,26.43,30.86,49.09,28.75,37.56-3.51,32.78-36.42,15.65-33.82-10.98,1.66-19.35,18.72-24.62,27.82-6.62-.46-12.53-2.28-17.69-5.39Z"/><path class="w" d="M236.32,97.99c0-3.1,0-6.48-.07-9.22h6.62c.14,1.22,.29,4.25,.29,6.77,1.58-3.53,5.4-7.78,13.18-7.78,8.57,0,14.11,5.26,14.11,15.27v22.18h-6.91v-20.95c0-5.98-2.23-10.73-9.07-10.73-7.56,0-11.3,5.76-11.3,14.19v17.5h-6.84v-27.22Z"/><path class="w" d="M286.29,108.58c.36,6.98,5.11,12.1,12.46,12.1,5.69,0,8.86-2.3,10.8-5.83h6.84c-1.94,5.4-7.06,11.38-18,11.38-13.03,0-19.01-9.5-19.01-19.15,0-10.94,7.34-19.3,18.87-19.3,13.83,0,18.72,10.15,18.72,19.01,0,.65,0,1.08-.07,1.8h-30.6Zm23.55-4.9c-.36-4.32-2.66-10.58-11.66-10.58-7.49,0-11.09,4.68-11.74,10.58h23.4Z"/><path class="w" d="M359.23,114.56c0,3.6,0,7.13,.07,10.66h-6.62c-.14-1.01-.22-3.6-.29-6.19-1.8,4.18-5.04,7.2-13.03,7.2s-13.68-4.25-13.68-14.83v-22.61h6.84v21.31c0,5.54,2.16,10.3,8.71,10.3,7.85,0,11.16-4.54,11.16-15.12v-16.49h6.84v25.78Z"/><path class="w" d="M370.89,98.71c0-3.31,0-6.62-.07-9.94h6.7c.07,1.08,.22,4.9,.22,8.21,2.38-5.62,7.63-9.29,14.76-9.22v6.55c-8.35-.07-14.76,4.97-14.76,15.7v15.19h-6.84v-26.5Z"/><path class="w" d="M435.33,106.99c0,10.08-6.55,19.23-19.66,19.23-12.31,0-19.23-9.14-19.23-19.23s7.34-19.23,19.58-19.23,19.3,9.58,19.3,19.23Zm-31.83,0c0,6.98,4.39,13.61,12.38,13.61s12.38-6.19,12.38-13.54-4.39-13.68-12.53-13.68-12.24,6.34-12.24,13.61Z"/><path class="w" d="M447.35,88.78c6.62,21.31,8.14,26.35,9,30.31h.07c.94-3.74,2.52-8.57,10.01-30.31h6.55c7.42,21.53,9.14,26.93,9.79,29.88h.07c.86-3.53,3.1-11.23,9.22-29.88h6.77l-12.6,36.44h-7.06c-4.39-12.82-8.5-24.48-9.72-28.66h-.07c-.94,3.46-4.61,14.47-9.79,28.66h-7.34l-12.03-36.44h7.13Z"/><path class="w" d="M537.42,116.21c0,3.53,.22,8.14,.36,9h-6.55c-.29-1.3-.36-4.1-.43-5.33-1.87,3.75-6.05,6.34-13.75,6.34-10.3,0-14.11-6.26-14.11-11.74,0-9.29,8.5-11.88,18.94-11.88h8.86v-1.94c0-3.96-1.73-7.7-9.5-7.7-6.99,0-8.57,3.1-9.36,6.41h-6.84c.43-4.82,3.67-11.59,16.2-11.59,13.25,0,16.2,6.48,16.2,12.46v15.99Zm-6.7-8.78h-8.71c-8.35,0-12.31,1.87-12.31,6.77,0,3.6,2.66,6.62,8.71,6.62,9.72,0,12.31-5.62,12.31-11.81v-1.58Z"/><path class="w" d="M543.4,88.78h7.27v-11.74h6.84v11.74h9.5v5.4h-9.5v19.95c0,4.18,1.08,6.05,5.04,6.05,1.01,0,2.52-.07,3.6-.36v5.04c-1.66,.58-3.6,.72-5.69,.72-7.56,0-9.79-3.38-9.79-10.58v-20.81h-7.27v-5.4Z"/><path class="w" d="M569.75,88.78h7.27v-11.74h6.84v11.74h9.5v5.4h-9.5v19.95c0,4.18,1.08,6.05,5.04,6.05,1.01,0,2.52-.07,3.6-.36v5.04c-1.66,.58-3.6,.72-5.69,.72-7.56,0-9.79-3.38-9.79-10.58v-20.81h-7.27v-5.4Z"/><path class="w" d="M605.39,114.2c1.3,4.32,4.97,6.84,11.59,6.84,6.98,0,9.43-2.45,9.43-5.76,0-3.02-1.8-5.11-11.09-6.19-12.82-1.58-15.19-6.05-15.19-10.58s3.74-10.73,15.41-10.73c12.6,0,16.13,6.48,16.56,10.87h-6.91c-.5-2.16-2.02-5.76-10.01-5.76-6.77,0-8.21,2.88-8.21,4.97,0,2.74,1.73,4.39,10.08,5.47,13.68,1.87,16.2,6.05,16.2,11.45,0,6.55-4.97,11.45-16.71,11.45-10.66,0-16.85-4.46-18.07-12.03h6.91Z"/></svg></a>
+<nav aria-label="Main"><a href="#hl7">HL7 integration</a><a href="#developers">Developers</a><a href="#ai">AI engineers</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="ch hero" data-k="bulb">
+  <h1>Bright ideas need good wiring</h1>
+  <p>We connect hospitals to laboratories, bring developers into your team, and put AI engineers to work inside your company.</p>
+</section>
+<section class="ch hl7" id="hl7">
+  <div class="open" data-k="link"><h2>Hospitals and labs, on one line</h2><p>Our HL7 middleware carries orders to the laboratory and results back to the chart. Nobody types them twice.</p></div>
+  <ul class="cord" data-k="cord"><li><h3>Nothing gets lost</h3><p>The hospital gets a confirmation only after the order is safely stored. If the laboratory system is down, orders wait and we try again.</p></li><li><h3>Results come home</h3><p>Each result returns matched to the original order, as discrete values, a PDF report, or both.</p></li><li><h3>Every system is welcome</h3><p>Epic and HistoTrac are two examples. If your system exchanges HL7 messages or has an API, we can work with it.</p></li><li><h3>Your cloud or ours</h3><p>Run it in your own cloud, where patient data stays with you, or let us run it for you as a service. Either way, messages travel over a private, encrypted connection.</p></li><li class=big><b>13</b><h3>paper forms become one connection</h3><p>That is our current project, for a specialized laboratory and the hospitals it serves. It is now in testing.</p></li></ul>
+</section>
+<section class="ch dev" id="developers">
+  <div class="open" data-k="team"><h2>Far away.<br>On your team.</h2><p>We find experienced developers abroad and connect them to your company. You work with them directly.</p></div>
+  <ul class="cord" data-k="cord"><li><h3>They are on your team</h3><p>They join your meetings, use your tools, and take their priorities from you.</p></li><li><h3>The paperwork is on us</h3><p>We hold the contracts with the developers and pay them, wherever they live.</p></li><li><h3>You pay one company</h3><p>One invoice from Neurowatts. No foreign payments to manage.</p></li></ul>
+</section>
+<section class="ch ai" id="ai">
+  <div class="open" data-k="tangle"><h2>From a tangle to working AI</h2><p>Our forward deployed AI engineers work inside your company, next to the people who do the job, and build AI that gets used.</p></div>
+  <ul class="cord" data-k="cord"><li><h3>First, we watch</h3><p>Our engineer sits with your team and learns how the work is really done, including the parts nobody wrote down.</p></li><li><h3>Then, we build</h3><p>We start with one real problem and put a working tool in front of the people who will use it.</p></li><li><h3>We stay until it sticks</h3><p>We connect it to your systems, test it with your data, and teach your team to run it.</p></li></ul>
+</section>
+<section class="ch end" id="contact" data-k="lit">
+  <h2>Let’s turn it on</h2>
+  <p>Tell us what you want to connect, build or fix. A few lines are enough to start.</p>
+  <div class="mail"><a id="mail" href="mailto:contact@neurowatts.com">contact@neurowatts.com</a><button type="button" id="copy">Copy address</button></div>
+  <div class="foot"><span>Neurowatts LLC, New York</span><span>Epic and HistoTrac are trademarks of their owners. Neurowatts is not affiliated with them.</span><span id="yr">© 2026</span></div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),N=720,TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+
+/* ---- shapes: every one is a single line, resampled to N points ---- */
+function smooth(p,k=10){const o=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(p.length-1,i+2)];
+  for(let j=0;j<k;j++){const t=j/k,t2=t*t,t3=t2*t;o.push([0,1,2].map(q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t2+(3*b[q]-a[q]-3*c[q]+d[q])*t3)))}}o.push(p[p.length-1]);return o}
+function even(p){const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]));
+  const T=L[L.length-1],o=new Float32Array(N*3);let k=0;for(let i=0;i<N;i++){const s=T*i/(N-1);while(k<p.length-2&&L[k+1]<s)k++;const t=(s-L[k])/((L[k+1]-L[k])||1);for(let q=0;q<3;q++)o[i*3+q]=mix(p[k][q],p[k+1][q],t)}return o}
+const flat=a=>a.map(([x,y,z=0])=>[x,y,z]);
+function bulb(){const p=[];let i;
+  for(i=0;i<=150;i++){const t=i/150,a=t*TAU*4.25+2.4,r=.3+.09*Math.min(1,t*3);p.push([Math.cos(a)*r,-1.42+t*.62,Math.sin(a)*r])}
+  const g=[[-.36,-.66],[-.42,-.42],[-.62,-.12],[-.86,.22],[-.94,.62],[-.78,1.04],[-.42,1.33],[0,1.42],[.42,1.33],[.78,1.04],[.94,.62],[.86,.22],[.62,-.12],[.42,-.42],[.34,-.68],[.2,-.72],[.17,-.4],[.24,.0],[.36,.3]];
+  const s=smooth([p[p.length-1],...flat(g)],14);p.push(...s.slice(1));
+  for(i=0;i<=170;i++){const t=i/170,a=t*TAU*4;p.push([.36-.72*t+.1*Math.sin(a),.42+.13*Math.sin(t*Math.PI)-.13*Math.cos(a)+.01,.13*Math.sin(a)])}
+  p.push(...smooth(flat([[-.36,.3],[-.24,0],[-.17,-.4],[-.18,-.78]]),12));
+  const c=Math.cos(-.3),n=Math.sin(-.3);return p.map(([x,y,z])=>[x*c-y*n,x*n+y*c,z])}
+function link(){const G=-.72,p=flat([[-3.4,G],[-2.15,G],[-2.15,.62],[-1.86,.62],[-1.86,.8],[-2.02,.8],[-2.02,.98],[-1.86,.98],[-1.86,1.14],[-1.68,1.14],[-1.68,.98],[-1.52,.98],[-1.52,.8],[-1.68,.8],[-1.68,.62],[-1.36,.62],[-1.36,.02],[-.98,.02],[-.98,G],[-1.62,G],[-1.62,-.28],[-1.9,-.28],[-1.9,G],[-.8,G]]);
+  p.push(...smooth(flat([[-.8,G],[-.6,G+.04],[-.48,-.34],[-.38,-.12]]),10));
+  for(let i=0;i<=150;i++){const t=i/150,a=t*TAU*4;p.push([-.38+.76*t+.06*Math.sin(a),-.12-.24*Math.cos(a)+.24-.24,.24*Math.sin(a)])}
+  p.push(...smooth(flat([[.4,-.36],[.52,-.5],[.66,G+.02],[.82,G]]),10));
+  p.push(...flat([[.95,G],[1.34,.16],[1.34,.72],[1.24,.72],[1.74,.72],[1.64,.72],[1.64,.16],[2.03,G],[.95,G],[1.14,-.3]]));
+  p.push(...smooth(flat([[1.14,-.3],[1.28,-.25],[1.42,-.33],[1.58,-.25],[1.72,-.33],[1.84,-.3]]),8));
+  p.push(...flat([[2.03,G],[3.4,G]]));return p}
+function team(){const man=(x,k,z,b=-.86)=>{const o=[[x-.52*k,b,z],[x-.48*k,b+.42*k,z],[x-.3*k,b+.62*k,z],[x-.1*k,b+.72*k,z]];
+    for(let i=0;i<=12;i++){const a=-Math.PI/2-.35-(TAU-.7)*i/12;o.push([x+Math.cos(a)*.27*k,b+1.06*k+Math.sin(a)*.3*k,z])}
+    o.push([x+.1*k,b+.72*k,z],[x+.3*k,b+.62*k,z],[x+.48*k,b+.42*k,z],[x+.52*k,b,z]);return o};
+  const call=[];for(let i=0;i<=44;i++){const t=i/44,q=clamp((t-.3)/.4),x=-.42+1.62*t+.3*Math.sin(TAU*q),y=-.86+1.95*Math.sin(Math.PI*t)**2-.3*(1-Math.cos(TAU*q));call.push([x,y,-.25*Math.sin(TAU*q)])}
+  return [...smooth([[-3.4,-.86,0],[-2.75,-.86,0],...man(-2.12,.94,-.1),...man(-1.02,1.06,.1)],9),...smooth(call,6),...smooth([...man(1.84,1.12,.1),[2.6,-.86,0],[3.4,-.86,0]],9)]}
+function tangle(){const p=[];for(let i=0;i<=560;i++){const t=i/560,r=.92*Math.pow(1-t,.55),a=t*31;p.push([-1.35+t*1.25+r*Math.sin(a*1.31)*.95,.02+r*Math.sin(a*1.73+1)*.85,r*Math.cos(a*1.17)*.8])}
+  const e=p[p.length-1];p.push([.4,.02,0],[2.3,.02,0],[1.98,.32,0],[2.3,.02,0],[1.98,-.28,0]);return p}
+function cord(){const p=[];for(let i=0;i<=200;i++){p.push([0,2.6-5.2*i/200,0])}return p}
+const S={bulb:even(bulb()),link:even(link()),team:even(team()),tangle:even(tangle()),cord:even(cord())};S.lit=S.bulb;
+const marks={link:[['Hospital',-1.75,-.98],['Neurowatts',0,-.98],['Laboratory',1.49,-.98]],team:[['Your team',-1.55,-1.1],['Your developer',1.84,-1.1]]};
+
+/* the stretch of wire between hospital and laboratory */
+let u0=0,u1=1;{const L=S.link;for(let j=0;j<N;j++)if(L[j*3]<-.8)u0=j/N;for(let j=Math.floor(u0*N);j<N;j++)if(L[j*3]>.95){u1=j/N;break}}
+
+/* ---- stage ---- */
+const cv=$('wire'),c=cv.getContext('2d'),chs=[...document.querySelectorAll('.ch')],ks=[...document.querySelectorAll('[data-k]')];
+const skin=[{w:'#F89938',h:'#FFD9A6',d:'#8A4A0E',t:'#fff',glow:1},{w:'#FFFFFF',h:'#FFFFFF',d:'#9DB0FF',t:'#fff',glow:.35},{w:'#2447F5',h:'#8FA2FF',d:'#122794',t:'#071A2B',glow:0},{w:'#071A2B',h:'#46627C',d:'#02080E',t:'#071A2B',glow:0},{w:'#F89938',h:'#FFE9CC',d:'#8A4A0E',t:'#fff',glow:1.5}];
+let W=0,H=0,D=1,px=0,py=0,mx=0,my=0,born=performance.now();
+function size(){W=innerWidth;H=cv.clientHeight||innerHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D}
+function pose(k){const s=W<=760;switch(k){
+  case'bulb':return s?{x:.66,y:.29,s:Math.min(H*.145,W*.29)}:{x:.735,y:.47,s:Math.min(H*.285,W*.19)};
+  case'lit':return s?{x:.66,y:.45,s:Math.min(H*.14,W*.3)}:{x:.735,y:.68,s:Math.min(H*.285,W*.19)};
+  case'cord':return s?{x:.085,y:.5,s:H*.26}:{x:.5,y:.5,s:H*.26};
+  case'tangle':return s?{x:.46,y:.33,s:W*.175}:{x:.45,y:.36,s:Math.min(W*.17,H*.28)};
+  default:return s?{x:.5,y:.33,s:W*.183}:{x:.5,y:.36,s:Math.min(W*.19,H*.27)}}}
+const P=new Float32Array(N*3),X=new Float32Array(N),Y=new Float32Array(N),Z=new Float32Array(N);
+function frame(now){
+  const tm=still?0:(now-born)/1000;mx+=(px-mx)*.06;my+=(py-my)*.06;
+  let i=0,t=1;for(let n=1;n<ks.length;n++){const v=clamp((H*.92-ks[n].getBoundingClientRect().top)/(H*.74));if(v>0){i=n;t=v}}
+  const A=ks[Math.max(0,i-1)].dataset.k,B=ks[i].dataset.k,sa=S[A],sb=S[B],pa=pose(A),pb=pose(B),e=ease(t);
+  const x0=mix(pa.x,pb.x,e)*W,at=(n,k,p)=>k==='cord'?p.y*H:ks[n].getBoundingClientRect().top+p.y*H,y0=mix(at(Math.max(0,i-1),A,pa),at(i,B,pb),e),sc=mix(pa.s,pb.s,e);
+  const cordy=(A==='cord'?1-e:0)+(B==='cord'?e:0),obj=1-cordy;
+  const ry=(still?.25:(Math.sin(tm*.45)*.22+mx*.35))*obj,rx=(my*.18)*obj,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),sway=scrollY*.004;
+  for(let j=0;j<N;j++){const q=j*3,u=j/N,l=ease(clamp(t*1.7-u*.7));
+    let x=mix(sa[q],sb[q],l),y=mix(sa[q+1],sb[q+1],l),z=mix(sa[q+2],sb[q+2],l);
+    const m=Math.sin(l*Math.PI)*.2;if(m>.001&&A!==B){x+=Math.sin(u*31+t*4)*m;y+=Math.cos(u*23+t*3)*m;z+=Math.sin(u*27)*m}
+    if(cordy>.001){const yy=y*2.1+sway;x+=cordy*(W<=760?.05:.2)*(Math.sin(yy)+.35*Math.sin(yy*2.3+tm*.6))}
+    const X1=x*cy+z*sy,Z1=-x*sy+z*cy,Y1=y*cx-Z1*sx,Z2=y*sx+Z1*cx,f=5/(5-Z2);
+    X[j]=x0+X1*f*sc;Y[j]=y0-Y1*f*sc;Z[j]=Z2}
+  c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+  const drawn=still?N:Math.floor(N*ease(clamp((now-born)/2200)))||2;
+  const flick=still?1:(now-born<2200?0:(now-born<2900?(Math.sin((now-born)*.05)>.1?.8:.15):1));
+  const isB=k=>k==='bulb'||k==='lit',lit=((isB(A)?1-e:0)+(isB(B)?e:0))*flick*(B==='lit'?1.15:1);
+  const bw=clamp(sc*.034,3.2,9)*mix(1,.8,cordy),rad=.09*W;
+  const shape=el=>{const r=el.getBoundingClientRect(),p=new Path2D();if(el===chs[0]){p.rect(0,-10,W,r.bottom+10)}else{p.moveTo(0,r.top+rad);p.ellipse(W/2,r.top+rad,W/2,rad,0,Math.PI,TAU);p.lineTo(W,r.bottom+2);p.lineTo(0,r.bottom+2);p.closePath()}return p};
+  const order=[];for(let j=0;j<drawn-1;j+=9){const k=Math.min(j+9,drawn-1);order.push([j,k,Z[(j+k)>>1]])}order.sort((a,b)=>a[2]-b[2]);
+  const whole=new Path2D();whole.moveTo(X[0],Y[0]);for(let j=1;j<drawn;j++)whole.lineTo(X[j],Y[j]);
+  chs.forEach((el,n)=>{const r=el.getBoundingClientRect();if(r.bottom<-5||r.top>H)return;const k=skin[n];
+    c.save();c.clip(shape(el));
+    if(chs[n+1]&&chs[n+1].getBoundingClientRect().top<H){const o=new Path2D();o.rect(-10,-10,W+20,H+20);o.addPath(shape(chs[n+1]));c.clip(o,'evenodd')}
+    c.lineCap=c.lineJoin='round';
+    if(k.glow){c.globalCompositeOperation='lighter';
+      if(lit>.01){const gx=x0+Math.sin(.3)*.4*sc,gy=y0-.4*sc,R=sc*2.9,g=c.createRadialGradient(gx,gy,0,gx,gy,R);const a=.62*lit*Math.min(1,k.glow);g.addColorStop(0,`rgba(255,196,110,${a})`);g.addColorStop(.18,`rgba(248,153,56,${a*.55})`);g.addColorStop(.5,`rgba(248,120,40,${a*.14})`);g.addColorStop(1,'rgba(248,120,40,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+      c.strokeStyle=k.w;for(const[w,a]of[[7,.035],[4,.06],[2.2,.1]]){c.globalAlpha=a*Math.min(1.3,k.glow)*(.5+.5*Math.max(lit,.4));c.lineWidth=bw*w;c.stroke(whole)}c.globalAlpha=1;c.globalCompositeOperation='source-over'}
+    for(const[a,b,z]of order){const f=5/(5-z),w=bw*f,s=clamp(.5+z*.55),p=new Path2D();p.moveTo(X[a],Y[a]);for(let j=a+1;j<=b;j++)p.lineTo(X[j],Y[j]);
+      c.lineWidth=w;c.strokeStyle=k.d;c.stroke(p);c.globalAlpha=.45+.55*s;c.strokeStyle=k.w;c.lineWidth=w*.92;c.stroke(p);
+      c.globalAlpha=.75*s;c.strokeStyle=k.h;c.lineWidth=w*.28;c.save();c.translate(-w*.17,-w*.2);c.stroke(p);c.restore();c.globalAlpha=1}
+    /* light running through the wire */
+    const bead=(u,col,label)=>{const j=clamp(Math.round(u*(N-1)),0,drawn-1),g=c.createRadialGradient(X[j],Y[j],0,X[j],Y[j],bw*4.5);g.addColorStop(0,col);g.addColorStop(.28,col);g.addColorStop(.3,col+'55');g.addColorStop(1,col+'00');c.fillStyle=g;c.beginPath();c.arc(X[j],Y[j],bw*4.5,0,TAU);c.fill();
+      if(label){c.fillStyle=k.t;c.font=`400 ${W<=760?13:17}px Lexend,sans-serif`;c.textAlign='center';c.fillText(label,X[j],Y[j]+(label==='result'?bw*4.2+14:-bw*4.2))}};
+    const lw=(A==='link'?1-e:0)+(B==='link'?e:0),bc=n===1?'#FFB65C':n===2?'#F8741E':n===3?'#FFFFFF':'#FFF1DC';
+    if(now-born>2300||still){
+      if(lw>.85){const v=still?.1:(tm*.13)%1,far=Math.abs(v-(1-(v+.5)%1))>.3;bead(mix(u0,u1,v),'#FFB65C',far&&'order');bead(mix(u1,u0,(v+.5)%1),'#FFFFFF',far&&'result')}
+      else for(let b=0;b<3;b++)bead(still?.2+b*.3:(tm*.045+b/3)%1,bc)}
+    for(const key of[A,B])if(marks[key]){const al=key===B?clamp((t-.8)*5):clamp(1-t*5);if(al>0&&(key!==A||A!==B)){c.globalAlpha=al;c.fillStyle=k.t;c.textAlign='center';c.font=`300 ${W<=760?13:19}px Lexend,sans-serif`;for(const[s,lx,ly]of marks[key])c.fillText(s,x0+lx*sc*cy,y0-ly*sc);c.globalAlpha=1}}
+    c.restore()});
+  if(!still)requestAnimationFrame(frame)}
+size();addEventListener('resize',()=>{size();if(still)frame(performance.now())});
+addEventListener('pointermove',e=>{px=e.clientX/W*2-1;py=e.clientY/H*2-1},{passive:true});
+if(still)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+document.fonts.ready.then(()=>requestAnimationFrame(frame));
+
+$('yr').textContent='© '+new Date().getFullYear();
+$('copy').addEventListener('click',async()=>{const b=$('copy');
+  try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='Address copied'}
+  catch{const r=document.createRange();r.selectNodeContents($('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Address selected'}
+  setTimeout(()=>b.textContent='Copy address',2000)});
+}
+</script>
+</body>
+</html>
